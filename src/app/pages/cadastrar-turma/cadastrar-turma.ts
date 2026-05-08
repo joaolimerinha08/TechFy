@@ -34,12 +34,6 @@ export class CadastrarTurma {
 
   readonly Turno = Turno;
 
-  turmaForm: TurmaForm = {
-    anoletivo: 0,
-    nome: '',
-    turno: Turno.manha
-  };
-
   formulario = new FormGroup({
     anoLetivo: new FormControl<number>(0, {
       nonNullable: true,
@@ -53,7 +47,7 @@ export class CadastrarTurma {
       nonNullable: true,
       validators: [
         Validators.required,
-        Validators.minLength(2),
+        Validators.minLength(3),
         Validators.maxLength(50)
       ]
     }),
@@ -65,26 +59,27 @@ export class CadastrarTurma {
     })
   });
 
-  cadastrar(): void {
-    if (this.formulario.valid) {
-      const rawValue = this.formulario.getRawValue();
-      this.turmaForm = {
-        nome: rawValue.nome,
-        turno: rawValue.turno,
-        anoletivo: rawValue.anoLetivo
-      };
-      this.service.criar(this.turmaForm).subscribe({
-        next: (resposta) => {
-          this.toastr.success('Turma cadastrada com sucesso!', 'SUCESSO');
-          this.formulario.reset({ anoLetivo: 0, nome: '', turno: Turno.manha });
-        },
-        error: (erro) => {
-          this.toastr.error('Erro ao cadastrar turma', 'ERRO');
-          console.error(erro);
-        }
-      });
-    } else {
+   cadastrar(): void {
+    if (!this.formulario.valid) {
       this.formulario.markAllAsTouched();
+      this.toastr.error('Por favor, corrija os dados do formulário', 'ERRO');
+      return;
     }
+
+    const dadosParaEnviar = this.formulario.value as TurmaForm;
+    this.service.criar(dadosParaEnviar).subscribe({
+      next: () => {
+        this.toastr.success('Turma cadastrada com sucesso!', 'SUCESSO');
+        this.formulario.reset({ anoLetivo: 0, nome: '', turno: Turno.manha });
+      },
+      error: () => {
+        this.toastr.error('Erro ao cadastrar turma', 'ERRO');
+      }
+    });
   }
+
+      cancelar(): void {
+        this.formulario.reset({ anoLetivo: 0, nome: '', turno: Turno.manha });
+      }
 }
+  
