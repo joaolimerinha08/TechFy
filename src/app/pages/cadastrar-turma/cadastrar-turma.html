@@ -1,1 +1,29 @@
-<p>cadastrar-turma works!</p>
+<div class="container">
+    <form [formGroup]="formulario" class="formulario">
+        <h1>Cadastrar Nova Turma</h1>
+        <mat-form-field appearance="outline">
+            <mat-label>Nome da Turma</mat-label>
+            <input formControlName="nome" matInput placeholder="Digite o nome da turma" class="input-nome-turma">
+            <mat-icon matPrefix>school</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Ano Letivo</mat-label>
+            <input formControlName="anoLetivo" type="number" matInput placeholder="Digite o ano letivo" class="input-ano-letivo">
+            <mat-icon matPrefix>date_range</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Selecione o Turno</mat-label>
+            <mat-select formControlName="turno">
+                <mat-option [value]="Turno.manha">MANHÃ</mat-option>
+                <mat-option [value]="Turno.tarde">TARDE</mat-option>
+                <mat-option [value]="Turno.noite">NOITE</mat-option>
+                <mat-option [value]="Turno.integral">INTEGRAL</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div class="botoes">
+            <app-botao-confirmar (click)="cadastrar()" texto="Cadastrar"></app-botao-confirmar>
+            <app-botao-cancelar texto="Cancelar"></app-botao-cancelar>
+        </div>
+
+        </form>
+</div>
