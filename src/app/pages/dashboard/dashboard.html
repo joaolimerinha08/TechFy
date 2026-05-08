@@ -5,8 +5,8 @@
             <p>Resumo das atividades do dia na portaria.</p>
         </div>
         <div class="cabecalho-acoes">
-            <app-botao-cancelar texto="Relatório Diário"></app-botao-cancelar>
-            <app-botao-confirmar texto="Registrar Saída Avulsa" variant="registrar"></app-botao-confirmar>
+            <app-botao-cancelar (click)="irParaRelatorio()" texto="Relatório Diário"></app-botao-cancelar>
+            <app-botao-confirmar (click)="irParaSaidaAlunos()" texto="Registrar Saída Avulsa" variant="registrar"></app-botao-confirmar>
         </div>
     </header>
 </div>

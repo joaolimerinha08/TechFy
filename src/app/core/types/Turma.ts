@@ -2,7 +2,7 @@ export interface  Turma {
     id: number,
     nome: string,
     turno: Turno,
-    anoletivo: number,
+    anoLetivo: number,
     ativa: boolean
 }
 
