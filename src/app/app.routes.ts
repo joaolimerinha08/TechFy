@@ -9,6 +9,7 @@ import { SaidaAlunos } from './pages/saida-alunos/saida-alunos';
 
 // 👇 NOVOS (se ainda não existirem, você precisa criar)
 import { CadastrarAluno } from './pages/cadastrar-aluno/cadastrar-aluno';
+import { CadastrarTurma } from './pages/cadastrar-turma/cadastrar-turma';
 import { Relatorio } from './pages/relatorio/relatorio';
 import { Historico } from './pages/historico/historico';
 
@@ -38,6 +39,11 @@ export const routes: Routes = [
       {
         path: "turmas",
         component: Turmas
+      },
+
+      {
+        path: "cadastrar-turma",
+        component: CadastrarTurma
       },
 
       {
