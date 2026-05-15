@@ -1,6 +1,7 @@
 
 .relatorio-diario {
     min-height: 100vh;
+    height: auto;
     padding: 0;
     margin: 0;
     font-family: 'Segoe UI', Arial, sans-serif;
@@ -116,3 +117,141 @@ hr {
     font-size: 25px;
     font-weight: bold;
 }
+
+
+.list-repository {
+    height: auto;
+    margin-top: 55px;
+    background: #181e2f;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.table-relatorio {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: transparent;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.table-relatorio thead tr {
+    background: #181e2f;
+    border-bottom: 2px solid #222b44;
+}
+
+.table-relatorio th {
+    color: #bfc7d5;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 18px 0 18px 24px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #222b44;
+}
+
+/* Centralizar as colunas 2, 3 e 4 (Total Matriculados, Presentes, Saídas Confirmadas) */
+.table-relatorio th:nth-child(2),
+.table-relatorio th:nth-child(3),
+.table-relatorio th:nth-child(4),
+.table-relatorio td:nth-child(2),
+.table-relatorio td:nth-child(3),
+.table-relatorio td:nth-child(4) {
+    text-align: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.table-relatorio tbody tr {
+    background: #181e2f;
+    border-bottom: 1px solid #222b44;
+    transition: background 0.2s;
+}
+
+.table-relatorio tbody tr:hover {
+    background: #20263a;
+}
+
+.table-relatorio td {
+    color: #fff;
+    font-size: 1.15rem;
+    padding: 22px 0 22px 24px;
+    vertical-align: middle;
+    border-bottom: 1px solid #222b44;
+}
+
+.table-relatorio td:first-child, .table-relatorio th:first-child {
+    font-weight: bold;
+    font-size: 1.18rem;
+}
+
+.status-concluido, .status-pendente {
+    border-radius: 50%;
+    padding: 8px 18px;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.status-concluido {
+    background: #0e6b3b;
+    box-shadow: 0 2px 4px rgba(14, 59, 28, 0.3);
+    color: #fff;
+}
+
+.status-pendente {
+    background: #a85a0a;
+    box-shadow: 0 2px 4px rgba(168, 90, 10, 0.3);
+}
+  
+.matriculados{
+    margin-left: 10px;
+
+}
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-bar-bg {
+    width: 90px;
+    height: 10px;
+    background: #232b3e;
+    border-radius: 8px;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #1763f7;
+    border-radius: 8px 0 0 8px;
+    display: block;
+}
+
+.Turma {
+    margin-bottom: 33px;
+    height: auto;
+}
+
+.Turma h2 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.titulo-topico {
+    margin-right: 16px;
+}
+
+.titulo-topico th {
+    height: 40px;
+    margin-bottom: 30px;
+}
+
+.line {
+    /* Se quiser destacar a primeira linha, adicione estilos aqui */
+    margin-top: 50px;
+}
+
